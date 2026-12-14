@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sabarmati Gas (SGL) — 3D CNG Station Branding Visualization</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene-canvas"></canvas>
+
+      <!-- Top Left Brand Header -->
+      <header class="hud-header">
+        <div class="brand-badge">
+          <img src="./assets/sgl_logo.png" alt="Sabarmati Gas Logo" class="brand-logo" />
+          <div class="brand-text">
+            <h1>Sabarmati Gas (SGL)</h1>
+            <p>CNG Station 3D &bull; SGL Branding Manual Compliance</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Top Right Controls -->
+      <div class="hud-actions">
+        <button id="btn-day-night" class="pill-btn active-day" title="Toggle Day / Night Lighting">
+          <span class="dot"></span>
+          <span id="lighting-label">Day Mode</span>
+        </button>
+        <button id="btn-annotations" class="pill-btn" title="Toggle Dimension & Branding Callouts">
+          <span>Specs &amp; Dimensions</span>
+        </button>
+        <button id="btn-autorotate" class="pill-btn" title="Toggle Smooth Orbit">
+          <span>Auto Orbit</span>
+        </button>
+        <button id="btn-panel-toggle" class="pill-btn" title="Show/Hide Specification Card">
+          <span>Brand Specs</span>
+        </button>
+      </div>
+
+      <!-- Bottom Camera Presets Dock -->
+      <nav class="camera-dock" aria-label="Camera Presets">
+        <button class="cam-btn active" data-cam="hero">3/4 Hero</button>
+        <button class="cam-btn" data-cam="front">Front Elevation</button>
+        <button class="cam-btn" data-cam="aerial">Aerial Site</button>
+        <button class="cam-btn" data-cam="monolith">Center Buffer &amp; Lounge</button>
+        <button class="cam-btn" data-cam="islands">Islands &amp; Exit Air</button>
+        <button class="cam-btn" data-cam="office">Sales Office</button>
+        <button class="cam-btn" data-cam="cascade">Process Area</button>
+      </nav>
+
+      <!-- Collapsible Right Branding Specs Drawer -->
+      <aside id="specs-drawer" class="specs-drawer">
+        <div class="drawer-header">
+          <h2>SGL Branding Specifications</h2>
+          <button id="btn-close-drawer" class="close-btn" aria-label="Close">&times;</button>
+        </div>
+        <div class="drawer-body">
+          <div class="spec-group">
+            <h3>Official RAL &amp; Paint Shades</h3>
+            <div class="swatches">
+              <div class="swatch"><span style="background:#007cb0"></span>Sky Blue (RAL 5015)</div>
+              <div class="swatch"><span style="background:#009e49"></span>AgriGreen (RAL 6024)</div>
+              <div class="swatch"><span style="background:#ed6b21"></span>Orange (RAL 2008)</div>
+              <div class="swatch"><span style="background:#f4f4f0;border:1px solid #cbd5e1"></span>White (RAL 9003)</div>
+              <div class="swatch"><span style="background:#8c9093"></span>Steel Stone (0643)</div>
+              <div class="swatch"><span style="background:#007ba7"></span>Citadel Blue (7406)</div>
+            </div>
+          </div>
+
+          <div class="spec-group">
+            <h3>Branding Manual Dimensions</h3>
+            <ul>
+              <li><strong>Canopy:</strong> 16,800 &times; 16,800 mm (5,500 mm clear, 12&times; 72W FLP lights)</li>
+              <li><strong>Fascia Stack:</strong> 150 Orange + 800 Blue/White + 50 Green mm</li>
+              <li><strong>Monolith:</strong> 7,000 &times; 1,800 &times; 600 mm (3-band S-wave + 22V LED)</li>
+              <li><strong>D-Area &amp; Lounge:</strong> Black Granite planter + Customer Lounge</li>
+              <li><strong>Air Filling Shed:</strong> 2,000 &times; 1,500 mm w/ digital inflator</li>
+              <li><strong>Sales Office:</strong> 13,650 mm wide, Silver CB 102 bay, 3-light Ad Board</li>
+              <li><strong>Cascade Yard:</strong> 0643 Steel Stone fence + LCV SOP &amp; MSDS boards</li>
+            </ul>
+          </div>
+
+          <div class="spec-group">
+            <h3>Live Monolith Rate (Rs./Kg)</h3>
+            <div class="rate-control">
+              <input id="rate-input" type="text" value="82.00" maxlength="6" aria-label="CNG Rate Rs per Kg" />
+              <button id="btn-update-rate" class="apply-btn">Update LED</button>
+            </div>
+          </div>
+
+          <div class="spec-hint">
+            Drag to orbit &bull; Scroll to zoom &bull; Right-drag to pan
+          </div>
+        </div>
+      </aside>
+    </div>
+    <link rel="stylesheet" href="./main.css" />
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
